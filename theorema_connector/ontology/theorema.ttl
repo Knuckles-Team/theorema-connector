@@ -1,0 +1,42 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/theorema#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Theorema classes. Every class extends the parents the declared catalog of the
+# pinned medulla release holds, through rdfs:subClassOf. The pack never imports
+# the parent ontology. The join properties carry the fleet joins the spec states.
+
+:OeisSequence a owl:Class ;
+    rdfs:subClassOf core:Series, core:Concept ;
+    rdfs:label "Oeis Sequence" ;
+    rdfs:comment "A oeis sequence record the connector serves." .
+
+:LmfdbObject a owl:Class ;
+    rdfs:subClassOf core:ScientificEntity, core:Concept ;
+    rdfs:label "Lmfdb Object" ;
+    rdfs:comment "A lmfdb object record the connector serves." .
+
+:identitySequence a owl:ObjectProperty ;
+    rdfs:label "identity sequence" ;
+    rdfs:comment "Links a oeis sequence to the series it joins on." ;
+    rdfs:domain :OeisSequence ;
+    rdfs:range core:Series .
+
+:objectIdentity a owl:ObjectProperty ;
+    rdfs:label "object identity" ;
+    rdfs:comment "Links a lmfdb object to the scientificentity it joins on." ;
+    rdfs:domain :LmfdbObject ;
+    rdfs:range core:ScientificEntity .
+
+:countSequence a owl:ObjectProperty ;
+    rdfs:label "count sequence" ;
+    rdfs:comment "Links a oeis sequence to the metric it joins on." ;
+    rdfs:domain :OeisSequence ;
+    rdfs:range core:Metric .
+
+:galoisStructure a owl:ObjectProperty ;
+    rdfs:label "galois structure" ;
+    rdfs:comment "Links a lmfdb object to the model it joins on." ;
+    rdfs:domain :LmfdbObject ;
+    rdfs:range core:Model .
