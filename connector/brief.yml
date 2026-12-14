@@ -1,0 +1,112 @@
+name: theorema
+summary: 'Mathematics reference: OEIS integer sequences (search with JSON output) and the LMFDB object
+  collections (elliptic curves, number fields, L-function families, Maass forms, Dirichlet characters,
+  Belyi maps, Artin representations). zbMATH Open is a documented pending source (docs blocked at verification
+  time). Read-only, keyless.'
+description: Reads integer sequences from OEIS and mathematical objects from the LMFDB collections.
+kind: rest
+upstreams:
+- prefix: oeis
+  auth: none
+  base_url_env: THEOREMA_OEIS_BASE_URL
+  record:
+    class: OeisSequence
+    parent: Series
+  operations:
+  - name: sequence_search
+    method: GET
+    path: /search
+    summary: Search OEIS; pass fmt=json for machine-readable output.
+    query:
+    - q
+    - fmt
+- prefix: lmfdb
+  auth: none
+  base_url_env: THEOREMA_LMFDB_BASE_URL
+  record:
+    class: LmfdbObject
+    parent: ScientificEntity
+  operations:
+  - name: ec_curvedata
+    method: GET
+    path: /api/ec_curvedata/
+    summary: Elliptic curve data collection.
+  - name: ec_galrep
+    method: GET
+    path: /api/ec_galrep/
+    summary: Elliptic curve Galois representations.
+  - name: ec_nfcurves
+    method: GET
+    path: /api/ec_nfcurves/
+    summary: Elliptic curves over number fields.
+  - name: ec_mwbsd
+    method: GET
+    path: /api/ec_mwbsd/
+    summary: Elliptic curve Mordell-Weil and BSD invariants.
+  - name: nf_fields
+    method: GET
+    path: /api/nf_fields/
+    summary: Number fields.
+  - name: lf_fields
+    method: GET
+    path: /api/lf_fields/
+    summary: L-function fields.
+  - name: maass_newforms
+    method: GET
+    path: /api/maass_newforms/
+    summary: Maass newforms.
+  - name: char_dirichlet
+    method: GET
+    path: /api/char_dirichlet/
+    summary: Dirichlet characters.
+  - name: belyi_galmaps
+    method: GET
+    path: /api/belyi_galmaps/
+    summary: Belyi maps.
+  - name: artin_reps
+    method: GET
+    path: /api/artin_reps/
+    summary: Artin representations.
+joins:
+- question: Which theorema sequences and LMFDB objects underpin the identity and taxon facts that concordance
+    and fieldguide resolve?
+  connectors:
+  - concordance-connector
+  - fieldguide-connector
+  keys: OEIS sequence ids and LMFDB labels to QIDs and taxon names
+  owl: OeisSequence identitySequence core:Series; LmfdbObject objectIdentity core:Entity
+  properties:
+  - name: identitySequence
+    domain: OeisSequence
+    range: Series
+  - name: objectIdentity
+    domain: LmfdbObject
+    range: ScientificEntity
+  shacl: every sequence names its series role; every LMFDB object is an entity
+  uql: SELECT ?s WHERE { ?s a th:OeisSequence ; th:identitySequence ?x }
+- question: Which theorema sequences enumerate the mineral, compound and occurrence counts that periodica
+    and stratigraph report?
+  connectors:
+  - periodica-connector
+  - stratigraph-connector
+  keys: count sequences to compound and deposit counts
+  owl: OeisSequence countSequence core:Metric
+  properties:
+  - name: countSequence
+    domain: OeisSequence
+    range: Metric
+  shacl: every count sequence is tied to the metric it enumerates
+  uql: SELECT ?s ?m WHERE { ?s a th:OeisSequence ; th:countSequence ?m }
+- question: Which LMFDB objects carry the Galois and field structure that astrolabe orbits and concordance
+    identities reference?
+  connectors:
+  - astrolabe-connector
+  - concordance-connector
+  keys: LMFDB curve and field labels to orbital and identity facts
+  owl: LmfdbObject galoisStructure core:Model
+  properties:
+  - name: galoisStructure
+    domain: LmfdbObject
+    range: https://knuckles-team.github.io/ontology/core#Model
+  shacl: every Galois representation names its model
+  uql: SELECT ?o ?m WHERE { ?o a th:LmfdbObject ; th:galoisStructure ?m }
