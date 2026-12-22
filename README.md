@@ -1,7 +1,5 @@
 # theorema-connector
 
-![PyPI - Version](https://img.shields.io/pypi/v/theorema-connector)
-![PyPI - License](https://img.shields.io/pypi/l/theorema-connector)
 ![GitHub last commit](https://img.shields.io/github/last-commit/Knuckles-Team/theorema-connector)
 
 > MCP connector for Theorema.
@@ -39,8 +37,10 @@ Declared in `theorema_connector/connector_sources.py` and served as `connector:/
 
 ## Installation
 
+The connector is not on a package index yet, so install it from the repository.
+
 ```bash
-pip install theorema-connector
+pip install "theorema-connector @ git+https://github.com/Knuckles-Team/theorema-connector"
 theorema-connector --transport stdio
 ```
 
